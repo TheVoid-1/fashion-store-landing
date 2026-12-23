@@ -3,7 +3,7 @@
 All photos are from Pexels, under the Pexels License (https://www.pexels.com/license/):
 free for commercial use, no attribution required. Photographer names not yet recorded.
 Treatment: converted to black and white with one mild contrast curve; background removed on the hero
-photo; backdrop lifted to white on 16832529 and 27051909. Nobody's face, body or clothes were altered.
+photo; backdrop lifted to white on 16832529 and 27051909. 16832529 and 20087351 are also cropped. Nobody's face, body or clothes were altered.
 Typeface licence text ships with the npm package.
 
 | ID | Page | Use |

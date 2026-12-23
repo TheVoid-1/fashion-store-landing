@@ -28,7 +28,7 @@ export function render(manifest) {
 
   const shots = c.collection.map((s, i) => {
     const p = c.products.find((x) => x.name === s.product);
-    const sizes = ['50vw', '40vw', '34vw', '56vw', '56vw', '34vw'][i % 6];
+    const sizes = ['50vw', '40vw', '40vw', '48vw', '56vw', '34vw'][i % 6];
     return `<figure class="shot shot-${(i % 6) + 1}">${pic(s.photo, s.alt, `(max-width: 700px) 100vw, ${sizes}`)}<figcaption><span>${esc(p.name)}</span><span>${val(p.price)}</span></figcaption></figure>`;
   }).join('');
 
@@ -58,7 +58,7 @@ export function render(manifest) {
       <p>${esc(c.statement.text)}</p>
       <a class="action" href="#prices">See the price list</a>
     </div>
-    <div class="statement-photo">${pic(c.statement.photo, c.statement.alt, '(max-width: 800px) 100vw, 60vw')}</div>
+    <div class="statement-photo">${pic(c.statement.photo, c.statement.alt, '(max-width: 800px) 100vw, 50vw')}</div>
   </section>
 
   <section class="collection" id="collection">

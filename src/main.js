@@ -15,7 +15,7 @@ function fit() {
     if (!box.clientWidth) continue;
     word.style.fontSize = '100px';
     let size = (100 * box.clientWidth * (inHero ? 0.965 : 1)) / word.offsetWidth;
-    if (inHero) size = Math.min(size, box.closest('.stage').clientHeight * 0.98);
+    if (inHero) size = Math.min(size, box.closest('.stage').clientHeight * (innerHeight < 500 ? 0.8 : 0.98));
     word.style.fontSize = `${size}px`;
   }
 }
