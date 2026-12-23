@@ -1,4 +1,4 @@
-// Everything the shop owner changes lives in this file.
+// SHOP DETAILS: everything the shop owner changes lives in this one file.
 // Values starting with PLACEHOLDER(...) are unknown facts: they render with a dashed underline.
 export const PLACEHOLDER = (text) => ({ placeholder: text });
 

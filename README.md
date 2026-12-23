@@ -18,7 +18,7 @@ Hosting settings (Vercel "Vite" preset): build command `npm run build`, output d
 
 ## Changing the shop's details
 
-Edit `src/config.js`: brand name, hero words, address, hours, phone, categories, products, prices
+All shop details are in one file, **`src/shop-details.js`**: brand name, hero words, address, hours, phone, categories, products, prices
 and photo captions. Unknown facts are written as `PLACEHOLDER('…')` and show with a dashed underline;
 replace them with plain strings.
 

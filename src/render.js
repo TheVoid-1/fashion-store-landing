@@ -1,9 +1,9 @@
-// Turns src/config.js into static HTML at build time, so the page reads without JavaScript.
-import { config as c } from './config.js';
+// Turns src/shop-details.js into static HTML at build time, so the page reads without JavaScript.
+import { config as c } from './shop-details.js';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[m]);
 const val = (v) => (v && v.placeholder
-  ? `<span class="ph" title="Placeholder, set in src/config.js">${esc(v.placeholder)}</span>`
+  ? `<span class="ph" title="Placeholder, set in src/shop-details.js">${esc(v.placeholder)}</span>`
   : esc(v));
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 
@@ -26,10 +26,17 @@ export function render(manifest) {
       <ul>${c.products.filter((p) => p.category === cat).map((p) => `<li><span class="name">${esc(p.name)}</span><span class="price">${val(p.price)}</span></li>`).join('')}</ul>
     </div>`).join('');
 
-  const shots = c.collection.map((s, i) => {
-    const p = c.products.find((x) => x.name === s.product);
-    const sizes = ['50vw', '40vw', '40vw', '48vw', '56vw', '34vw'][i % 6];
-    return `<figure class="shot shot-${(i % 6) + 1}">${pic(s.photo, s.alt, `(max-width: 700px) 100vw, ${sizes}`)}<figcaption><span>${esc(p.name)}</span><span>${val(p.price)}</span></figcaption></figure>`;
+  // Rows of three at one shared height: each photo's width follows its own shape.
+  const ratio = (s) => manifest[s.photo].width / manifest[s.photo].height;
+  const rows = [];
+  for (let i = 0; i < c.collection.length; i += 3) rows.push(c.collection.slice(i, i + 3));
+  const shots = rows.map((row) => {
+    const sum = row.reduce((n, s) => n + ratio(s), 0);
+    return `<div class="row">${row.map((s) => {
+      const p = c.products.find((x) => x.name === s.product);
+      const sizes = `(max-width: 700px) 100vw, ${Math.ceil((98 * ratio(s)) / sum)}vw`;
+      return `<figure class="shot" style="--r:${ratio(s).toFixed(4)}">${pic(s.photo, s.alt, sizes)}<figcaption><span>${esc(p.name)}</span><span>${val(p.price)}</span></figcaption></figure>`;
+    }).join('')}</div>`;
   }).join('');
 
   const phone = c.store.phone.placeholder ? val(c.store.phone) : `<a href="tel:${c.store.phone.replace(/[^+\d]/g, '')}">${esc(c.store.phone)}</a>`;
@@ -58,7 +65,7 @@ export function render(manifest) {
       <p>${esc(c.statement.text)}</p>
       <a class="action" href="#prices">See the price list</a>
     </div>
-    <div class="statement-photo">${pic(c.statement.photo, c.statement.alt, '(max-width: 800px) 100vw, 50vw')}</div>
+    <div class="statement-photo">${pic(c.statement.photo, c.statement.alt, '(max-width: 800px) 100vw, 40vw')}</div>
   </section>
 
   <section class="collection" id="collection">

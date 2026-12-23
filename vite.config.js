@@ -1,6 +1,6 @@
 import { defineConfig } from 'vite';
 import { readFileSync } from 'node:fs';
-import { config } from './src/config.js';
+import { config } from './src/shop-details.js';
 import { render } from './src/render.js';
 
 const renderPage = {
